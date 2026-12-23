@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { getPhase } from "@/lib/season";
-import { liveUrl } from "@/lib/links";
+import { useLiveLink } from "@/lib/use-live-link";
 
 /** Floating "Live now" pill, shown only during tournament dates. */
 export default function LiveBanner() {
   const [show, setShow] = useState(false);
-  const url = liveUrl();
+  const { url } = useLiveLink();
   useEffect(() => {
     if (!url) return;
     try {

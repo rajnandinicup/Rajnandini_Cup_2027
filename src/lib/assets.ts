@@ -13,7 +13,10 @@ export function findAsset(baseWithoutExt: string): string | null {
   return null;
 }
 
-export type ImageItem = { src: string; alt: string; album: string };
+export type ImageItem = { src: string; alt: string; caption: string; album: string };
+
+/** Camera and WhatsApp file names ("WhatsApp Image 2026-...", "IMG_1234") get no caption. */
+const AUTO_NAME = /^(whatsapp[ _-]?image|img[ _-]?\d|dsc[ _-]?\d|pxl[ _-]|photo[ _-]?\d|image[ _-]?\d|screenshot|\d{6,})/i;
 
 function prettify(name: string) {
   return name
@@ -37,7 +40,8 @@ export function listImages(dir: string): ImageItem[] {
         walk(full, prettify(entry.name));
       } else if (IMAGE_EXT.includes(path.extname(entry.name).toLowerCase())) {
         const rel = path.relative(PUBLIC_DIR, full).split(path.sep).map(encodeURIComponent).join("/");
-        items.push({ src: `/${rel}`, alt: prettify(entry.name) || "Rajnandini Cup", album });
+        const pretty = AUTO_NAME.test(entry.name) ? "" : prettify(entry.name);
+        items.push({ src: `/${rel}`, alt: pretty || "Rajnandini Cup photo", caption: pretty, album });
       }
     }
   };

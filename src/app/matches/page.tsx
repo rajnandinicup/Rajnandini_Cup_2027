@@ -6,6 +6,7 @@ import { liveUrl, mapLink } from "@/lib/links";
 import Icon from "@/components/Icon";
 import SeasonStatus from "@/components/SeasonStatus";
 import YouTubeLive from "@/components/YouTubeLive";
+import { findAsset } from "@/lib/assets";
 import { PageHero, SectionHead, TeamEntry } from "@/components/Ui";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function MatchesPage() {
         <div className="wrap live-wrap">
           <div className="stack reveal" style={{ gap: 18 }}>
             <SeasonStatus />
-            <p className="lead">Every match streams live on YouTube. The player here loads the official playlist, so it always shows the latest match.</p>
+            <p className="lead">Every match streams live on YouTube. Tap the video to open the match that is on right now.</p>
             <div className="btn-row">
               {watch && (
                 <a className="btn btn-primary" href={watch} target="_blank" rel="noopener noreferrer">
@@ -39,7 +40,7 @@ export default function MatchesPage() {
             </div>
           </div>
           <div className="reveal">
-            <YouTubeLive />
+            <YouTubeLive poster={findAsset("images/live-bg")} />
           </div>
         </div>
       </section>

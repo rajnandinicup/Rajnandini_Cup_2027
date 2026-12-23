@@ -206,7 +206,7 @@ export default function HomePage() {
           <div className="stack reveal" style={{ gap: 18 }}>
             <span className="eyebrow">Live stream</span>
             <h2 className="h2">Can&apos;t make it to Malir Bagan? Watch every ball.</h2>
-            <p className="lead">Every match is streamed live on YouTube. Press play here or open the full playlist.</p>
+            <p className="lead">Every match is streamed live on YouTube. Tap the video to open today's live stream.</p>
             <div className="btn-row">
               {watch && (
                 <a className="btn btn-primary" href={watch} target="_blank" rel="noopener noreferrer">
@@ -221,7 +221,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="reveal">
-            <YouTubeLive />
+            <YouTubeLive poster={findAsset("images/live-bg")} />
           </div>
         </div>
       </section>

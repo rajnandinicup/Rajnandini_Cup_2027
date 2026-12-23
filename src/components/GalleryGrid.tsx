@@ -44,7 +44,7 @@ export default function GalleryGrid({ items }: { items: ImageItem[] }) {
           <button key={img.src} className="g-item" onClick={() => setIndex(i)} aria-label={`Open photo: ${img.alt}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
-            <span className="g-cap">{img.alt}</span>
+            {img.caption && <span className="g-cap">{img.caption}</span>}
           </button>
         ))}
       </div>

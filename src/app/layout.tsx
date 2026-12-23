@@ -71,12 +71,12 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const logo = findAsset("images/logo");
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Header logo={logo} />
         <main>{children}</main>
         <Footer logo={logo} />

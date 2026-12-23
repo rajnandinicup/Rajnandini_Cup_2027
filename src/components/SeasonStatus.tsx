@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { formatDateRange, getPhase, seasonStart, seasonTitle, type SeasonPhase } from "@/lib/season";
-import { liveUrl } from "@/lib/links";
+import { useLiveLink } from "@/lib/use-live-link";
 import Icon from "./Icon";
 
 function parts(ms: number) {
@@ -23,7 +23,7 @@ export default function SeasonStatus() {
   const start = seasonStart();
   // Before the clock starts in the browser, show the countdown frame so the layout does not jump.
   const phase: SeasonPhase = now ? getPhase(now) : start ? "upcoming" : "tba";
-  const watch = liveUrl();
+  const { url: watch } = useLiveLink();
 
   if (phase === "live") {
     return (
